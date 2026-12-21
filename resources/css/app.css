@@ -263,3 +263,8 @@
         animation: none;
     }
 }
+
+/* Page-loading bar: thicker so it is noticeable on phones. */
+#nprogress .bar {
+    height: 3px !important;
+}

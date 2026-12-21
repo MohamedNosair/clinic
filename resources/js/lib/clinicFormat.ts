@@ -15,6 +15,42 @@ export function formatNumber(value: number): string {
     return numberFmt.format(value);
 }
 
+/**
+ * Arabic count with the right noun form, e.g. 1 → «موعد واحد», 2 → «موعدان»,
+ * 3–10 → «5 مواعيد», 11+ → «30 موعداً».
+ */
+export function countLabel(
+    value: number,
+    forms: { one: string; two: string; few: string; many: string },
+): string {
+    if (value === 1) {
+        return forms.one;
+    }
+
+    if (value === 2) {
+        return forms.two;
+    }
+
+    const n = formatNumber(value);
+    const rest = value % 100;
+
+    return rest >= 3 && rest <= 10 ? `${n} ${forms.few}` : `${n} ${forms.many}`;
+}
+
+/** Title plus first name: «د. إبراهيم منصور» → «د. إبراهيم», «منى علي» → «منى». */
+export function shortName(fullName: string): string {
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    const titles = ['د', 'دكتور', 'دكتورة', 'أ', 'أستاذ', 'أستاذة', 'م'];
+    const isTitle = (part: string) =>
+        part.endsWith('.') || titles.includes(part);
+
+    if (parts.length > 1 && isTitle(parts[0])) {
+        return `${parts[0]} ${parts[1]}`;
+    }
+
+    return parts[0] ?? '';
+}
+
 export function formatCompact(value: number): string {
     return value >= 10000 ? compactFmt.format(value) : numberFmt.format(value);
 }

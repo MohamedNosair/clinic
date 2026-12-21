@@ -2,11 +2,13 @@
 import { CalendarClock, DoorClosed, DoorOpen } from '@lucide/vue';
 import { computed } from 'vue';
 import {
+    countLabel,
     formatClock,
     formatDate,
     formatHijri,
     formatHour,
     formatNumber,
+    shortName,
 } from '@/lib/clinicFormat';
 import type {
     ClinicInfo,
@@ -33,7 +35,15 @@ const greeting = computed(() => {
     return 'مساء الخير';
 });
 
-const firstName = computed(() => props.userName.split(/\s+/)[0] ?? '');
+const firstName = computed(() => shortName(props.userName));
+
+const appointments = (n: number) =>
+    countLabel(n, {
+        one: 'موعد واحد',
+        two: 'موعدان',
+        few: 'مواعيد',
+        many: 'موعداً',
+    });
 
 const clockParts = computed(() => {
     const totalMinutes = Math.floor(props.minuteOfDay) % (24 * 60);
@@ -83,14 +93,14 @@ const headline = computed(() => {
     }
 
     if (props.clinic.isOpen) {
-        return `متبقٍ ${formatNumber(remaining.value)} من ${formatNumber(t.total)} موعداً اليوم، و${formatNumber(t.waiting)} في قاعة الانتظار.`;
+        return `متبقٍ ${formatNumber(remaining.value)} من ${appointments(t.total)} اليوم، و${formatNumber(t.waiting)} في قاعة الانتظار.`;
     }
 
     if (beforeOpening.value || t.completed === 0) {
-        return `جدول اليوم فيه ${formatNumber(t.total)} موعداً موزعة على الأطباء.`;
+        return `جدول اليوم فيه ${appointments(t.total)}.`;
     }
 
-    return `انتهى اليوم بـ ${formatNumber(t.completed)} كشفاً من أصل ${formatNumber(t.total)} موعداً.`;
+    return `انتهى اليوم بـ ${formatNumber(t.completed)} من أصل ${appointments(t.total)}.`;
 });
 
 // Progress ring: share of today's appointments that are done.

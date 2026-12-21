@@ -17,6 +17,8 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
             <li v-for="item in items" :key="item.short" class="flex-1">
                 <Link
                     :href="item.href"
+                    :prefetch="['hover', 'click']"
+                    cache-for="5s"
                     class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition-colors"
                     :class="
                         isCurrentOrParentUrl(item.href)
