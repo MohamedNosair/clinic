@@ -21,9 +21,15 @@ export default defineConfig({
                 },
             },
         }),
-        wayfinder({
-            formVariants: true,
-        }),
+        // Vercel's build image has no PHP: there the committed route files
+        // (resources/js/routes, actions, wayfinder) are used as they are.
+        ...(process.env.VERCEL
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
     server: {
         watch: {
