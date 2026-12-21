@@ -10,3 +10,4 @@
 /.phpunit.cache
 /.env.*
 !/.env.example
+/public/hot
